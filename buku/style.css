@@ -18,3 +18,10 @@ button{cursor:pointer;font-weight:600}#go{background:var(--g);color:var(--on);bo
 #map:empty::after{content:"Semua kelas sudah cocok, atau berkas belum diunggah.";color:var(--mute)}
 .bar{display:flex;flex-wrap:wrap;gap:8px}.bar #q{flex:1;min-width:200px}.s{max-height:60vh;overflow:auto}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{position:sticky;top:-16px;background:var(--soft)}
+
+.menu{color:#fff;display:inline-block;padding:4px 0}
+img,input,select{max-width:100%}#diag,#st,td{overflow-wrap:anywhere}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+@media (max-width:600px){header{padding:14px 16px}h1{font-size:22px}
+ .bar>*{width:100%}.bar #q{min-width:0}.s{padding:8px}td,th{padding:6px 4px;font-size:13px}}

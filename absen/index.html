@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Absen Siswa Semester</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../index.html">← Menu</a><h1>Absen Siswa Semester</h1><p>SMKS BP Sirajul Huda Al-Aziziyah</p></header>
+<main>
+<p id="status" role="status"></p>
+<button id="muat" hidden>Muat ulang dari Google Drive</button>
+<label>Upload pembaruan: ekspor daftar peserta didik dari Dapodik (.xlsx)<input type="file" id="file" accept=".xlsx,.xls"></label>
+<div class="row">
+<label>Semester<select id="sem"><option>Ganjil</option><option>Genap</option></select></label>
+<label>Tahun ajaran<input id="tp"></label>
+<label>Tempat tanda tangan<input id="tempat" value="Utue"></label></div>
+<div id="info"></div>
+<p><small>Wali kelas boleh dikosongkan.</small></p>
+<button id="go" disabled>Unduh semua rombel</button>
+<button id="ringkas" hidden>Unduh file ringkas untuk Google Drive</button>
+<p><small>Upload hanya berlaku di perangkat ini. Data untuk semua guru diambil dari Google Drive.</small></p>
+</main>
+<script src="../lib/xlsx.full.min.js"></script><script src="../lib/jszip.min.js"></script><script src="absen-tpl.js"></script><script src="absen.js"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;margin:0;line-height:1.5}
+main{max-width:720px;margin:auto;padding:0 16px 24px}h1{margin:0;font-size:1.6rem}
+header{background:#0f4a37;color:#fff;padding:16px max(16px,calc(50% - 344px))}header a{color:#fff}header p{margin:0}
+label{display:block;margin:14px 0}
+input,select{display:block;width:100%;box-sizing:border-box;padding:8px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+td input{min-width:90px}td button{margin:0;padding:6px 10px}#info{overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #8886;padding:4px 8px;text-align:left}
+button{margin-top:14px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+@media (max-width:520px){
+ table,tbody,tr,td{display:block}td{border:0;padding:4px 0}tr:first-child{display:none}
+ tr{display:grid;grid-template-columns:1fr auto;border:1px solid #8886;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+ td:nth-child(1){font-weight:700}td:nth-child(2)::after{content:" siswa"}
+ td:nth-child(3),td:nth-child(4){grid-column:1/-1}td:empty{display:none}
+ td button,#go{width:100%}}
