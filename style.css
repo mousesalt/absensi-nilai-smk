@@ -1,0 +1,20 @@
+:root{--bg:#f3f6f5;--card:#fff;--ink:#17251f;--mute:#5d6f67;--line:#d8e2dd;--g:#0f5c43;--on:#fff;--soft:#e4f1eb;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1815;--card:#17231f;--ink:#e4eee9;--mute:#93a89e;--line:#2b3c35;--g:#5fc49c;--on:#08231a;--soft:#1e332a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px max(16px,calc(50% - 490px));background:#0f4a37;color:#fff;border-bottom:6px double #d9b45a}
+h1{margin:0;font:700 28px/1.2 Georgia,serif}header p{margin:4px 0 0;opacity:.8}h2{font-size:17px;margin:24px 0 10px}
+nav,main{max-width:980px;margin:auto;padding:0 16px}nav{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;color:var(--mute);border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap}
+nav button.on{color:var(--g);border-bottom-color:var(--g)}
+section{display:none;padding:16px 0 40px}section.on{display:block}
+button,input,select{font:inherit;border-radius:8px;border:1px solid var(--line);padding:9px 12px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;font-weight:600}#go{background:var(--g);color:var(--on);border-color:var(--g);padding-inline:28px}button:disabled{opacity:.5}
+.ghost{background:transparent;color:#fff;border-color:#fff6}:focus-visible{outline:3px solid #d9b45a;outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.drop{display:flex;flex-direction:column;gap:8px;padding:28px 20px;background:var(--card);border:2px dashed var(--line);border-radius:14px;cursor:pointer;text-align:center}
+.drop:hover,.drop.over,.drop.ok{border-color:var(--g);background:var(--soft)}.drop b{font-size:18px}.drop span,.note{color:var(--mute)}.drop input{border:0;background:none;max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}#diag{white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.grid label input,.grid select{display:block;width:100%;margin-top:4px}
+#map:empty::after{content:"Semua kelas sudah cocok, atau berkas belum diunggah.";color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}.bar #q{flex:1;min-width:200px}.s{max-height:60vh;overflow:auto}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{position:sticky;top:-16px;background:var(--soft)}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buku Absensi & Nilai SMK</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>Buku Absensi & Nilai</h1><p>SMKS BP Sirajul Huda Al-Aziziyah</p></div><button id="tema" class="ghost">Ganti tema</button></header>
+<nav id="tabs"><button class="on" data-t="t1">1. Unggah</button><button data-t="t2">2. Guru & kelas</button><button data-t="t3">3. Pengaturan</button><button data-t="t4">4. Ekspor</button></nav>
+<main>
+<section id="t1" class="on">
+ <div class="two">
+  <label class="drop"><b>Daftar peserta didik</b><span>Seret berkas Dapodik ke sini atau klik untuk memilih</span><input type="file" id="fPd" accept=".xlsx,.xls,.csv"></label>
+  <label class="drop"><b>Jadwal mengajar</b><span>Berkas .roz, XML aSc, Excel, CSV atau JSON</span><input type="file" id="fJd" accept=".roz,.xml,.xlsx,.xls,.csv,.json"></label>
+ </div>
+ <p class="note">Berkas diolah di perangkat ini dan tidak dikirim ke server.</p>
+ <h2>Diagnostik</h2><div id="diag" class="card">Belum ada berkas.</div>
+</section>
+<section id="t2"><h2>Pemetaan kelas</h2><div id="map" class="grid"></div><h2>NIP/NUPTK guru</h2><div id="guru" class="grid s"></div></section>
+<section id="t3"><h2>Dokumen dan bobot nilai</h2><div id="set" class="grid card"></div></section>
+<section id="t4"><div class="bar"><input id="q" placeholder="Cari guru, mapel, atau kelas">
+<select id="mode"><option value="g">ZIP per guru dan mapel</option><option value="k">Master per kelas</option><option value="m">Satu file per mapel dan kelas</option></select>
+<button id="go">Ekspor</button></div><p id="st"></p><div id="list" class="card s"></div></section>
+</main>
+<script src="lib/xlsx.full.min.js"></script><script src="lib/exceljs.min.js"></script><script src="lib/jszip.min.js"></script><script src="roz.js"></script><script src="app.js"></script><script src="ui.js"></script>
+</body></html>
