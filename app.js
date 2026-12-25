@@ -115,6 +115,8 @@ const buf=wb=>wb.xlsx.writeBuffer();
 function down(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
 async function book(items,fn,label){const wb=new ExcelJS.Workbook();items.forEach(x=>fn(wb,x,label(x)));return buf(wb)}
 
+const isiCover=a=>cover({'NAMA GURU':a[0].g,'MATA PELAJARAN':a[0].m,'KELAS/SEMESTER':[...new Set(a.map(x=>x.k))].join(', ')+' / '+cfg.sem,'TAHUN PELAJARAN':cfg.tp});
+
 $('go').onclick=async()=>{
  const mode=$('mode').value;
  if(!siswa.length||(mode!=='k'&&!jadwal.length))return alert('Unggah Dapodik dan jadwal dahulu.');
@@ -125,10 +127,12 @@ $('go').onclick=async()=>{
  try{
   if(mode==='k'){const K=kelasDp().map(k=>({k,g:'',m:''}));const lama={...peta};for(const k in peta)delete peta[k];
    zip.file('1. KEHADIRAN.xlsx',await book(K,hadir,x=>x.k));zip.file('2. PENGETAHUAN.xlsx',await book(K,nilai,x=>x.k));Object.assign(peta,lama)}
-  else if(mode==='g'){const U=[...new Set(items.map(x=>x.g+'|'+x.m))];let n=0;
+  else if(mode==='g'||mode==='c'){const U=[...new Set(items.map(x=>x.g+'|'+x.m))];let n=0;
    for(const u of U){$('st').textContent=`Memproses ${++n}/${U.length}`;const a=items.filter(x=>x.g+'|'+x.m===u),d=zip.folder(file(a[0].g)),m=file(a[0].m);
-    d.file(`1. KEHADIRAN - ${m}.xlsx`,await book(a,hadir,x=>x.k));d.file(`2. PENGETAHUAN - ${m}.xlsx`,await book(a,nilai,x=>x.k));await new Promise(r=>setTimeout(r))}}
-  else{let n=0;for(const x of items){$('st').textContent=`Memproses ${++n}/${items.length}`;const wb=new ExcelJS.Workbook();hadir(wb,x,'KEHADIRAN');nilai(wb,x,'PENGETAHUAN');zip.file(file(`${n}. ${x.g} - ${x.m} - ${x.k}.xlsx`),await buf(wb))}}
+    d.file(`COVER - ${m}.docx`,await isiCover(a));
+    if(mode==='g'){d.file(`1. KEHADIRAN - ${m}.xlsx`,await book(a,hadir,x=>x.k));d.file(`2. PENGETAHUAN - ${m}.xlsx`,await book(a,nilai,x=>x.k))}
+    await new Promise(r=>setTimeout(r))}}
+  else{let n=0;for(const x of items){$('st').textContent=`Memproses ${++n}/${items.length}`;const wb=new ExcelJS.Workbook();hadir(wb,x,'KEHADIRAN');nilai(wb,x,'PENGETAHUAN');zip.file(file(`${n}. ${x.g} - ${x.m} - ${x.k}.xlsx`),await buf(wb));zip.file(file(`${n}. COVER - ${x.g} - ${x.m} - ${x.k}.docx`),await isiCover([x]))}}
   down(await zip.generateAsync({type:'uint8array',compression:'DEFLATE'}),'buku-absensi-nilai.zip');$('st').textContent='Selesai.'
  }catch(e){$('st').textContent='Gagal: '+e.message}
  $('go').disabled=false};
