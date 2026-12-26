@@ -1,8 +1,9 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Administrasi Absensi SMK</title>
 <style>
-:root{color-scheme:light dark;--bg:#f3f6f5;--card:#fff;--ink:#17251f;--line:#d8e2dd}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1815;--card:#17231f;--ink:#e4eee9;--line:#2b3c35}}
+:root{color-scheme:light;--bg:#f3f6f5;--card:#fff;--ink:#17251f;--line:#d8e2dd}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1815;--card:#17231f;--ink:#e4eee9;--line:#2b3c35}
+button{margin-top:12px;font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #fff6;background:transparent;color:#fff;cursor:pointer}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 header{background:#0f4a37;color:#fff;text-align:center;padding:32px 16px;border-bottom:6px double #d9b45a}
 h1{margin:0;font:700 clamp(1.5rem,5vw,2rem)/1.2 Georgia,serif}header p{margin:6px 0 0}
@@ -10,8 +11,8 @@ main{max-width:760px;margin:auto;padding:24px 16px;display:grid;gap:16px;grid-te
 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit;text-decoration:none}
 a:hover,a:focus-visible{border-color:#2f9c78;outline:2px solid #2f9c78}h2{margin:0 0 8px;font-size:1.2rem}a p{margin:0}
 </style></head><body>
-<header><h1>Administrasi Absensi</h1><p>SMKS BP Sirajul Huda Al-Aziziyah</p></header>
+<header><h1>Administrasi Absensi</h1><p>SMKS BP Sirajul Huda Al-Aziziyah</p><button id="tema">Ganti tema</button></header>
 <main>
 <a href="absen/index.html"><h2>Absen Siswa Semester</h2><p>Absen harian per rombel dari ekspor Dapodik, dengan isian wali kelas.</p></a>
 <a href="buku/index.html"><h2>Buku Absensi &amp; Nilai</h2><p>Daftar hadir mapel, daftar nilai, dan cover dari Dapodik dan jadwal mengajar.</p></a>
-</main></body></html>
+</main><script src="tema.js"></script></body></html>
