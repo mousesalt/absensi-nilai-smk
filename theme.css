@@ -1,0 +1,29 @@
+/* Warna dari logo sekolah. Motif: bintang delapan (pesantren), jahitan (busana), piksel dan putar (multimedia) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+:root{--bg:#eef6fc;--card:#fff;--ink:#0c2438;--mute:#4f6b82;--line:#c7ddee;--g:#006aad;--on:#fff;--soft:#dcf0fc;color-scheme:light}
+:root[data-theme=dark]{--bg:#08182a;--card:#0f243a;--ink:#e6f2fb;--mute:#93b0c8;--line:#21425f;--g:#3cc0ff;--on:#052036;--soft:#143353;color-scheme:dark}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:#fff;border:0;
+ background:url(band.svg) right center/auto 100% no-repeat,#0071b5;padding:22px max(16px,calc(50% - 490px)) 30px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:8px;border-top:2px dashed #fffc}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1}.brand img{width:68px;height:68px;flex:none}
+h1{font:800 clamp(1.3rem,4.5vw,1.9rem)/1.2 "Plus Jakarta Sans",system-ui,sans-serif;margin:0}header p{margin:2px 0 0;opacity:1}
+header a{color:#fff}.ghost{background:#004e80;color:#fff;border:1px solid #fff8}
+button,input,select{border-radius:4px 14px}
+#go{background:var(--g);color:var(--on);border-color:var(--g)}
+nav button{border-radius:0}.card,.drop{border-radius:6px 24px}
+@media (max-width:600px){header{padding:16px 16px 26px}.brand img{width:52px;height:52px}}
+/* di HP motif dipindah ke belakang tombol tema agar tidak menimpa teks */
+@media (max-width:600px){header{background:#0071b5;justify-content:flex-end}.brand{flex:1 0 100%}
+ header::before{content:"";position:absolute;left:0;bottom:14px;width:150px;height:44px;background:url(band.svg) right bottom/360px auto no-repeat;pointer-events:none}
+ header .ghost{padding:6px 12px;font-size:13px}}
+
+/* motif jurusan di isi halaman */
+body{min-height:100vh;background:var(--bg) url(pola.svg);display:flex;flex-direction:column}
+body::after{content:"";height:28px;flex:none;margin-top:auto;background:url(film.svg) repeat-x}
+header+*::before{content:"";display:block;grid-column:1/-1;height:20px;margin-bottom:12px;background:url(meteran.svg) repeat-x}
+header+nav::before{position:absolute;top:0;left:16px;right:16px}header+nav{padding-top:32px;position:relative}
+main,nav{width:100%}
+.jurusan{max-width:980px;width:100%;margin:0 auto;padding:0 16px 28px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+figure{margin:0;background:var(--card);border:2px dashed var(--line);border-radius:44px 8px;padding:16px;text-align:center;font-weight:800;color:var(--g)}
+figure img{display:block;width:100%;max-width:260px;margin:0 auto 4px}
